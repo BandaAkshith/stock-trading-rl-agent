@@ -1,0 +1,36 @@
+# Actor-Critic Agent Configuration
+
+# Network Architecture
+network:
+  hidden_dims: [128, 128]  # Hidden layer sizes for actor and critic
+  
+# Training Hyperparameters
+training:
+  lr: 0.0003              # Learning rate
+  gamma: 0.99             # Discount factor
+  entropy_coef: 0.01      # Entropy coefficient for exploration
+  value_coef: 0.5         # Value function coefficient
+  max_grad_norm: 0.5      # Gradient clipping norm
+  
+# Experience Replay
+replay:
+  batch_size: 512         # Batch size for policy updates
+  buffer_size: 10000      # Experience buffer size (on-policy)
+  
+# Exploration (for continuous actions)
+exploration:
+  # Ornstein-Uhlenbeck noise parameters
+  noise_theta: 0.15       # Mean reversion rate
+  noise_sigma: 0.2        # Noise volatility
+  noise_dt: 0.01          # Time step
+  
+# Normalization
+normalize:
+  observations: true      # Whether to normalize observations
+  rewards: false          # Whether to normalize rewards
+  
+# Training schedule
+max_episodes: 1000        # Maximum number of training episodes
+max_steps_per_episode: 252  # Maximum steps per episode
+eval_every: 50            # Evaluate every N episodes
+save_every: 100           # Save model every N episodes

@@ -1,0 +1,33 @@
+# PPO Agent Configuration
+
+# Network Architecture
+network:
+  hidden_dims: [128, 128]  # Hidden layer sizes for actor and critic
+  
+# Training Hyperparameters
+training:
+  lr: 0.0003              # Learning rate
+  gamma: 0.99             # Discount factor
+  gae_lambda: 0.95        # GAE lambda parameter
+  clip_epsilon: 0.2       # PPO clipping parameter
+  entropy_coef: 0.01      # Entropy coefficient
+  value_coef: 0.5         # Value function coefficient
+  max_grad_norm: 0.5      # Gradient clipping norm
+  
+# PPO-specific parameters
+ppo:
+  batch_size: 2048        # Batch size for policy updates
+  minibatch_size: 64      # Mini-batch size for PPO updates
+  ppo_epochs: 10         # Number of PPO update epochs per batch
+  update_epochs: 4        # Number of times to update on same data
+  
+# Normalization
+normalize:
+  observations: true      # Whether to normalize observations
+  rewards: false          # Whether to normalize rewards
+  
+# Training schedule
+max_episodes: 1000        # Maximum number of training episodes
+max_steps_per_episode: 252  # Maximum steps per episode
+eval_every: 50            # Evaluate every N episodes
+save_every: 100           # Save model every N episodes

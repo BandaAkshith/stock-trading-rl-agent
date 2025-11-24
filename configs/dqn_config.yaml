@@ -1,0 +1,37 @@
+# DQN Agent Configuration
+
+# Network Architecture
+network:
+  hidden_dims: [128, 128]  # Hidden layer sizes
+  dueling: false           # Whether to use dueling DQN architecture
+  
+# Training Hyperparameters
+training:
+  lr: 0.001               # Learning rate
+  gamma: 0.99             # Discount factor
+  tau: 0.005              # Soft update coefficient for target network
+  batch_size: 64          # Mini-batch size
+  buffer_size: 100000     # Replay buffer size
+  update_target_every: 1000  # Steps between target network updates
+  
+# Exploration
+exploration:
+  epsilon_start: 1.0      # Starting epsilon
+  epsilon_end: 0.01       # Final epsilon
+  epsilon_decay: 10000    # Steps for epsilon decay
+  
+# Prioritized Experience Replay (optional)
+prioritized_replay:
+  use_prioritized: false   # Whether to use prioritized replay
+  alpha: 0.6              # Priority exponent
+  beta: 0.4               # Importance sampling exponent
+  beta_increment: 0.001   # Beta annealing rate
+  
+# Double DQN
+double_dqn: true          # Whether to use Double DQN
+
+# Training schedule
+max_episodes: 1000        # Maximum number of training episodes
+max_steps_per_episode: 252  # Maximum steps per episode
+eval_every: 50            # Evaluate every N episodes
+save_every: 100           # Save model every N episodes
