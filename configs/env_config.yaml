@@ -1,0 +1,53 @@
+# Trading environment configuration
+
+# Initial capital for trading
+initial_balance: 100000.0
+
+# Transaction costs and slippage
+transaction_cost: 0.001  # 0.1% per trade (commission)
+slippage: 0.0005  # 0.05% slippage
+
+# Position limits
+max_position_size: 1.0  # Maximum fraction of portfolio in a single position
+max_leverage: 1.0  # Maximum leverage (1.0 = no leverage)
+allow_short: false  # Whether to allow short selling
+
+# Action space configuration
+action_space:
+  type: "discrete"  # Options: "discrete" or "continuous"
+  # For discrete: 0=hold, 1=buy, 2=sell
+  # For continuous: [-1, 1] where -1=full sell, 0=hold, 1=full buy
+  discrete_actions: 3
+
+# Reward configuration
+reward:
+  type: "risk_adjusted_pnl"  # Options: "pnl", "risk_adjusted_pnl", "sharpe"
+  risk_free_rate: 0.02  # Annual risk-free rate (2%)
+  lookback_window: 20  # Window for computing volatility/Sharpe ratio
+  normalize: true  # Whether to normalize rewards
+  penalty_for_holding_cash: 0.0  # Penalty for not being invested
+
+# Episode configuration
+episode:
+  max_steps: 252  # Maximum steps per episode (e.g., 252 trading days in a year)
+  random_start: true  # Whether to start at a random point in the data
+
+# Observation space configuration
+observation:
+  include_portfolio_state: true  # Include cash, equity, position info
+  include_technical_indicators: true
+  normalize_prices: true  # Normalize prices to returns/percentage changes
+  
+# Risk management
+risk_management:
+  max_drawdown_limit: 0.5  # Stop episode if drawdown exceeds 50%
+  min_balance: 0.0  # Minimum balance before stopping episode
+
+# Rendering and logging
+rendering:
+  mode: "human"  # Options: "human", "rgb_array", None
+  
+logging:
+  log_trades: true
+  log_rewards: true
+  verbose: false

@@ -1,0 +1,58 @@
+# Data ingestion configuration
+
+# List of tickers to download
+tickers:
+  - AAPL
+  - MSFT
+  - GOOGL
+  - AMZN
+  - TSLA
+
+# Date range for historical data
+start_date: "2020-01-01"
+end_date: "2024-01-01"
+
+# Data split ratios (train/val/test)
+splits:
+  train: 0.7
+  val: 0.15
+  test: 0.15
+
+# Directory to cache downloaded data
+cache_dir: "data/cache"
+
+# Data source parameters
+data_source:
+  provider: "yfinance"
+  interval: "1d"  # Daily data (options: 1m, 2m, 5m, 15m, 30m, 60m, 90m, 1h, 1d, 5d, 1wk, 1mo, 3mo)
+
+# Technical indicators to compute
+technical_indicators:
+  - name: "SMA"
+    params:
+      window: 20
+  - name: "SMA"
+    params:
+      window: 50
+  - name: "RSI"
+    params:
+      window: 14
+  - name: "MACD"
+    params:
+      window_slow: 26
+      window_fast: 12
+      window_sign: 9
+  - name: "BBands"
+    params:
+      window: 20
+      window_dev: 2
+  - name: "ATR"
+    params:
+      window: 14
+
+# Feature engineering
+features:
+  include_volume: true
+  include_returns: true
+  normalize: true
+  lookback_window: 20  # Number of past timesteps to include in observation
